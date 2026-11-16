@@ -1,0 +1,78 @@
+/* Self-hosted fonts: identical rendering on every device, offline included.
+   Numerals block briefly (they are preloaded) so a fallback face never shows. */
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('/fonts/barlow-condensed-600.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('/fonts/barlow-condensed-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Geist';
+  src: url('/fonts/geist-variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  /* dani-style neutrals on a charcoal (not pure black) base, lime accent */
+  --bg: #0b0b0b;
+  --surface: #141414;
+  --surface-2: #1c1c1c;
+  --border: #2a2a2a;
+  --text: #f8f8f8;
+  --muted: #a3a3a3;
+  --tick: #3a3a3a;
+  --tick-major: #707070;
+  --accent: #c6ff1a; /* fills */
+  --accent-text: #c6ff1a; /* lime used as text/strokes */
+  --on-accent: #0b0b0b;
+  /* Second accent: set B when comparing */
+  --accent-b: #a78bfa;
+  --accent-b-text: #b9a3ff;
+  --focus: rgba(198, 255, 26, 0.5);
+  /* The dial's thumbwheel */
+  --knob-edge: #0d0d0d;
+  --knob-mid: #2c2c2c;
+  --knob-ridge: #060606;
+  --knob-ridge-hi: rgba(255, 255, 255, 0.09);
+
+  --font-num: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-body: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --radius: 10px;
+  --radius-sm: 8px;
+  --gutter: 16px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #fafaf7;
+  --surface: #ffffff;
+  --surface-2: #f3f4f2;
+  --border: #d1d5db;
+  --text: #111111;
+  --muted: #525252;
+  --tick: #d4d4d4;
+  --tick-major: #8a8a8a;
+  --accent: #c6ff1a;
+  --accent-text: #4d7c0f; /* bright lime fails contrast on white */
+  --on-accent: #111111;
+  --accent-b: #a78bfa;
+  --accent-b-text: #6d28d9;
+  --focus: rgba(77, 124, 15, 0.55);
+  --knob-edge: #c9c9c4;
+  --knob-mid: #fdfdfb;
+  --knob-ridge: #8f8f8a;
+  --knob-ridge-hi: rgba(255, 255, 255, 0.85);
+}
